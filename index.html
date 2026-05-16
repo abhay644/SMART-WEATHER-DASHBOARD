@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>☁️ Smart Weather Dashboard | Intelligent Forecast & Alerts</title>
+    <!-- Font Awesome & Chart.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container" id="appContainer">
+    <!-- LOGIN PAGE (initially visible) -->
+    <div class="login-page" id="loginPage">
+        <div class="login-card">
+            <div class="login-icon">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+            <h2>Smart Weather Dashboard</h2>
+            <p>Login to access real-time forecasts, AQI & smart alerts</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">🌦 Launch Dashboard</button>
+                <p class="demo-hint">Demo: any email & password (at least 1 char)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD (hidden until login) -->
+    <div class="dashboard" id="dashboard">
+        <!-- Top Bar: theme toggle, logout -->
+        <div class="top-bar">
+            <div class="logo">
+                <i class="fas fa-brain"></i> 
+                <span>SmartWeather<span class="ai-badge">AI</span></span>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggleBtn" class="icon-btn" title="Dark/Light Mode"><i class="fas fa-moon"></i></button>
+                <button id="logoutBtn" class="icon-btn logout-btn"><i class="fas fa-sign-out-alt"></i> Exit</button>
+            </div>
+        </div>
+
+        <!-- Hero Section (Dynamic Style Option 2 - Modern & Engaging) -->
+        <div class="hero-section">
+            <h1>Weather, But Smarter <i class="fas fa-cloud-moon"></i></h1>
+            <p class="hero-sub">Your intelligent companion for real-time forecasts, climate insights, and daily planning.</p>
+            <div class="hero-buttons">
+                <button id="searchCityBtnHero" class="btn-primary"><i class="fas fa-search"></i> Search City</button>
+                <button id="enableLocationBtn" class="btn-secondary"><i class="fas fa-location-dot"></i> Enable Location</button>
+            </div>
+        </div>
+
+        <!-- Search & Favorites Row -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Search any city... e.g., London, Tokyo">
+                <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div class="favorites">
+                <span><i class="fas fa-star"></i> Favorites:</span>
+                <div id="favChips"></div>
+                <button id="addFavoriteBtn" class="small-btn"><i class="fas fa-plus"></i> Save Current</button>
+            </div>
+            <div class="recent-searches">
+                <span><i class="fas fa-history"></i> Recent:</span>
+                <div id="recentList"></div>
+            </div>
+        </div>
+
+        <!-- Main Weather Grid -->
+        <div class="weather-grid">
+            <!-- Current Weather Card -->
+            <div class="card current-weather">
+                <h3><i class="fas fa-sun"></i> Current Weather</h3>
+                <div class="weather-main" id="currentWeather">
+                    <div class="temp-large">--°C</div>
+                    <div class="condition">--</div>
+                    <div class="details">
+                        <span><i class="fas fa-temperature-low"></i> Feels: --°</span>
+                        <span><i class="fas fa-tint"></i> Humidity: --%</span>
+                        <span><i class="fas fa-wind"></i> Wind: -- km/h</span>
+                    </div>
+                </div>
+                <div id="weatherLocation" class="location">📍 --</div>
+            </div>
+
+            <!-- AQI + Health Suggestion -->
+            <div class="card aqi-card">
+                <h3><i class="fas fa-leaf"></i> Air Quality Index</h3>
+                <div id="aqiValue" class="aqi-badge">--</div>
+                <p id="aqiSuggestion">--</p>
+                <div class="health-tip"><i class="fas fa-heartbeat"></i> <span id="healthAdvice">Loading...</span></div>
+            </div>
+
+            <!-- Smart Alerts -->
+            <div class="card alerts-card">
+                <h3><i class="fas fa-bell"></i> Smart Alerts</h3>
+                <div id="alertsList" class="alerts-container">
+                    <div class="alert-item info">⚡ Enable location or search to get rain/heat alerts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hourly Forecast & Chart -->
+        <div class="card full-width">
+            <h3><i class="fas fa-clock"></i> 24-Hour Forecast</h3>
+            <canvas id="hourlyChart" width="400" height="200" style="max-height: 220px;"></canvas>
+            <div class="hourly-scroll" id="hourlyList"></div>
+        </div>
+
+        <!-- 7-Day Forecast -->
+        <div class="card full-width">
+            <h3><i class="fas fa-calendar-week"></i> 7-Day Forecast</h3>
+            <div id="weeklyForecast" class="weekly-grid"></div>
+        </div>
+
+        <!-- AI suggestion + extra insights -->
+        <div class="card full-width ai-suggestion">
+            <i class="fas fa-robot"></i> <strong>AI Insight:</strong> <span id="aiSuggestion">Loading weather intelligence...</span>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
